@@ -20,7 +20,7 @@ async function getJson(url: string, headers: Record<string, string> = {}): Promi
 async function resourceIdFor(url: string, method: string): Promise<string | null> {
   const k = `${method} ${url}`;
   if (ids.has(k)) return ids.get(k)!;
-  const r = await getJson(`${API}/resolve?method=${method}&q=${encodeURIComponent(url)}`);
+  const r = await getJson(`${API}/resolve?method=${method}&network=eip155%3A42220&q=${encodeURIComponent(url)}`);
   const id: string | null = r?.resource?.resource_id ?? null;
   ids.set(k, id);
   return id;
@@ -32,7 +32,7 @@ export async function checkBeforePay(url: string, method = "POST"): Promise<Vet4
   try {
     const id = await resourceIdFor(url, method);
     if (!id) return { checked: false, note: "vet402: url not in catalog" };
-    const d = await getJson(`${API}/resources/${id}/decision?role=payer`, { authorization: `Bearer ${key}` });
+    const d = await getJson(`${API}/resources/${id}/decision?role=payer&network=eip155%3A42220`, { authorization: `Bearer ${key}` });
     return { checked: true, recommendation: d.recommendation, resourceId: id };
   } catch (e) {
     return { checked: false, note: `vet402: ${(e as Error).message.slice(0, 80)}` };

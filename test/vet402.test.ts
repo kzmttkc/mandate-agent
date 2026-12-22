@@ -26,8 +26,8 @@ test("vet402 check resolves keyless and sends the key only to the decision", asy
   const seen: string[] = []; stub("BLOCK", seen);
   const r = await checkBeforePay("https://g.example/b");
   assert.deepEqual(r, { checked: true, recommendation: "BLOCK", resourceId: "r1" });
-  assert.match(seen[0], /\/resolve\?method=POST&q=https%3A%2F%2Fg\.example%2Fb noauth$/);
-  assert.match(seen[1], /\/resources\/r1\/decision\?role=payer auth$/);
+  assert.match(seen[0], /\/resolve\?method=POST&network=eip155%3A42220&q=https%3A%2F%2Fg\.example%2Fb noauth$/);
+  assert.match(seen[1], /\/resources\/r1\/decision\?role=payer&network=eip155%3A42220 auth$/);
   globalThis.fetch = realFetch; delete process.env.VET402_API_KEY;
 });
 
